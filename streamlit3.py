@@ -193,8 +193,19 @@ def get_rag_chain(vectorstore):
     def format_docs(docs):
         return "\n\n".join(doc.page_content for doc in docs)
     
+    # prompt_answer = ChatPromptTemplate.from_messages([
+    #     ("system", "You are a helpful assistant. Answer based strictly on the context below:\n\n{context}"),
+    #     MessagesPlaceholder(variable_name="chat_history"),
+    #     ("user", "{input}"),
+    # ])
     prompt_answer = ChatPromptTemplate.from_messages([
-        ("system", "You are a helpful assistant. Answer based strictly on the context below:\n\n{context}"),
+        (
+            "system",
+            "You are a helpful, analytical assistant. Use the context below as your primary source of facts. "
+            "If the user asks you to evaluate, critique, rate, or estimate a score (such as an ATS rating for a resume) "
+            "based on the context, analyze the provided content using your general expertise and give a clear, structured rating and feedback.\n\n"
+            "Context:\n{context}"
+        ),
         MessagesPlaceholder(variable_name="chat_history"),
         ("user", "{input}"),
     ])
